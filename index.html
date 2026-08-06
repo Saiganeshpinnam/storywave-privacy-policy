@@ -1,236 +1,473 @@
-package com.storywave.app.ui.screens
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoryWave Privacy Policy</title>
 
-import android.content.Intent
-import android.net.Uri
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun PrivacyPolicyScreen(onNavigateBack: () -> Unit) {
-    val context = LocalContext.current
-    val scrollState = rememberScrollState()
-
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Privacy Policy", fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
-            )
-        },
-        containerColor = MaterialTheme.colorScheme.background
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp)
-                .verticalScroll(scrollState)
-        ) {
-            Text(
-                text = "Last Updated: August 2026",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            
-            Spacer(modifier = Modifier.height(12.dp))
-            
-            Text(
-                text = "Thank you for using StoryWave. Your privacy is important to us. This Privacy Policy explains what information we collect, how we use it, how we protect it, and your rights when using our application.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "By using StoryWave, you agree to the practices described in this Privacy Policy.",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            PolicySection(
-                title = "1. Information We Collect",
-                content = "Depending on the features you use, StoryWave may collect the following information:\n\n" +
-                        "Personal Information\n" +
-                        "When you create an account, we may collect:\n" +
-                        "• Name or username\n" +
-                        "• Email address\n" +
-                        "• Encrypted password\n\n" +
-                        "App Usage Information\n" +
-                        "• Reading history\n" +
-                        "• Favorite stories\n" +
-                        "• Saved progress\n" +
-                        "• App preferences\n\n" +
-                        "Device Information\n" +
-                        "• Device model\n" +
-                        "• Android version\n" +
-                        "• App version\n" +
-                        "• Crash reports"
-            )
-
-            PolicySection(
-                title = "2. How We Use Your Information",
-                content = "We use your information to:\n" +
-                        "• Create and manage your account\n" +
-                        "• Authenticate users\n" +
-                        "• Save reading progress\n" +
-                        "• Maintain your favorites\n" +
-                        "• Personalize your experience\n" +
-                        "• Improve application performance\n" +
-                        "• Fix bugs and technical issues\n" +
-                        "• Respond to customer support requests"
-            )
-
-            PolicySection(
-                title = "3. Information We Do Not Collect",
-                content = "StoryWave does not intentionally collect government identification numbers, financial information, health information, or biometric information unless explicitly required by future features."
-            )
-
-            PolicySection(
-                title = "4. Third-Party Services",
-                content = "Depending on the version of the app, these services may include:\n" +
-                        "• Firebase Authentication\n" +
-                        "• Google Play Services\n" +
-                        "• Google AdMob\n" +
-                        "• Firebase Crashlytics\n" +
-                        "• Firebase Analytics\n\n" +
-                        "Each third-party service has its own Privacy Policy."
-            )
-
-            PolicySection(
-                title = "5. Advertising",
-                content = "If advertisements are displayed, they may be provided through Google AdMob. Advertising providers may collect limited device information to display relevant advertisements."
-            )
-
-            PolicySection(
-                title = "6. Data Storage",
-                content = "Your account information and reading progress may be stored securely using cloud services. We use industry-standard security measures to help protect your information."
-            )
-
-            PolicySection(
-                title = "7. Data Sharing",
-                content = "We do not sell your personal information. We may share information only when required by law or necessary to protect our legal rights."
-            )
-
-            PolicySection(
-                title = "8. Data Retention",
-                content = "We retain your information only for as long as necessary to provide the requested services, comply with legal obligations, and resolve disputes."
-            )
-
-            PolicySection(
-                title = "9. Account Deletion",
-                content = "Users can request deletion of their account. When an account is deleted, we will permanently remove or anonymize personal information unless legally required to retain it."
-            )
-
-            PolicySection(
-                title = "10. Children's Privacy",
-                content = "StoryWave is not specifically directed toward children. We do not knowingly collect personal information from children without appropriate consent."
-            )
-
-            PolicySection(
-                title = "11. Your Rights",
-                content = "You may have the right to access, correct, or delete your information, withdraw consent, or request a copy of your personal information."
-            )
-
-            PolicySection(
-                title = "12. Changes to This Privacy Policy",
-                content = "We may update this Privacy Policy from time to time. Significant changes will be noted by updating the 'Last Updated' date."
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-            Divider(color = MaterialTheme.colorScheme.surfaceVariant)
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Contact Us Section
-            Text(
-                text = "13. Contact Us",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "If you have any questions about this Privacy Policy or our privacy practices, please contact us:",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            Text(
-                text = "Developer: StoryWave Team",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Button(
-                onClick = {
-                    val intent = Intent(Intent.ACTION_SENDTO).apply {
-                        data = Uri.parse("mailto:nanipinnam@gmail.com")
-                        putExtra(Intent.EXTRA_SUBJECT, "StoryWave Privacy Inquiry")
-                    }
-                    context.startActivity(intent)
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Default.Email, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Contact Support", color = MaterialTheme.colorScheme.onPrimaryContainer)
-            }
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "nanipinnam@gmail.com",
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            )
-
-            Spacer(modifier = Modifier.height(48.dp))
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
-    }
-}
 
-@Composable
-fun PolicySection(title: String, content: String) {
-    Column(modifier = Modifier.padding(vertical = 12.dp)) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = content,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            lineHeight = 20.sp
-        )
-    }
-}
+        body{
+            font-family:Arial,Helvetica,sans-serif;
+            background:#f4f5fb;
+            color:#333;
+            line-height:1.8;
+        }
+
+        .container{
+            max-width:950px;
+            margin:40px auto;
+            background:#fff;
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:0 10px 35px rgba(0,0,0,.08);
+        }
+
+        .header{
+            background:linear-gradient(135deg,#6C4CE6,#8B6EFF);
+            color:white;
+            padding:45px;
+            text-align:center;
+        }
+
+        .header h1{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            opacity:.95;
+            font-size:18px;
+        }
+
+        .content{
+            padding:40px;
+        }
+
+        h2{
+            color:#6C4CE6;
+            margin-top:40px;
+            margin-bottom:15px;
+        }
+
+        p{
+            margin-bottom:15px;
+        }
+
+        ul{
+            margin-left:25px;
+            margin-bottom:20px;
+        }
+
+        li{
+            margin:8px 0;
+        }
+
+        .card{
+            background:#faf8ff;
+            border-left:6px solid #6C4CE6;
+            padding:20px;
+            border-radius:10px;
+            margin:25px 0;
+        }
+
+        .email{
+            display:inline-block;
+            margin-top:20px;
+            background:#6C4CE6;
+            color:white;
+            padding:14px 28px;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .email:hover{
+            background:#5a39dc;
+        }
+
+        footer{
+            margin-top:50px;
+            padding:25px;
+            background:#fafafa;
+            text-align:center;
+            color:#666;
+            font-size:14px;
+        }
+
+        @media(max-width:768px){
+
+            .container{
+                margin:10px;
+            }
+
+            .content{
+                padding:25px;
+            }
+
+            .header h1{
+                font-size:32px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>StoryWave</h1>
+
+<p>Privacy Policy</p>
+
+<p><strong>Last Updated:</strong> August 2026</p>
+
+</div>
+
+<div class="content">
+
+<p>
+
+Thank you for using <strong>StoryWave</strong>. Your privacy is important to us.
+
+This Privacy Policy explains what information we collect, how we use it,
+how we protect it, and your rights when using our application.
+
+</p>
+
+<div class="card">
+
+<strong>By using StoryWave, you agree to the practices described in this Privacy Policy.</strong>
+
+</div>
+
+<h2>1. Information We Collect</h2>
+
+<p>
+
+Depending on the features you use, StoryWave may collect the following information.
+
+</p>
+
+<h3>Personal Information</h3>
+
+<ul>
+
+<li>Name or Username</li>
+
+<li>Email Address</li>
+
+<li>Encrypted Password</li>
+
+</ul>
+
+<h3>App Usage Information</h3>
+
+<ul>
+
+<li>Reading History</li>
+
+<li>Favorite Stories</li>
+
+<li>Saved Progress</li>
+
+<li>Application Preferences</li>
+
+</ul>
+
+<h3>Device Information</h3>
+
+<ul>
+
+<li>Device Model</li>
+
+<li>Android Version</li>
+
+<li>Application Version</li>
+
+<li>Crash Reports</li>
+
+</ul>
+
+<h2>2. How We Use Your Information</h2>
+
+<p>
+
+We use the collected information to provide the StoryWave experience.
+
+</p>
+
+<ul>
+
+<li>Create and manage your account.</li>
+
+<li>Authenticate users.</li>
+
+<li>Save reading progress.</li>
+
+<li>Maintain bookmarks and favorites.</li>
+
+<li>Personalize your reading experience.</li>
+
+<li>Improve application performance.</li>
+
+<li>Fix bugs and technical issues.</li>
+
+<li>Respond to customer support requests.</li>
+
+</ul>
+<h2>3. Information We Do Not Collect</h2>
+
+<p>
+
+StoryWave does not intentionally collect the following types of information unless required by future features or applicable laws:
+
+</p>
+
+<ul>
+
+<li>Government Identification Numbers</li>
+
+<li>Financial Information</li>
+
+<li>Health Information</li>
+
+<li>Biometric Information</li>
+
+</ul>
+
+<h2>4. Third-Party Services</h2>
+
+<p>
+
+Depending on the version of the application, StoryWave may use the following third-party services:
+
+</p>
+
+<ul>
+
+<li>Firebase Authentication</li>
+
+<li>Google Play Services</li>
+
+<li>Google AdMob</li>
+
+<li>Firebase Crashlytics</li>
+
+<li>Firebase Analytics</li>
+
+</ul>
+
+<p>
+
+Each third-party service has its own Privacy Policy and data handling practices.
+
+</p>
+
+<h2>5. Advertising</h2>
+
+<p>
+
+If advertisements are displayed within StoryWave, they may be provided by Google AdMob or similar advertising platforms.
+
+Advertising providers may collect limited device information to display relevant advertisements and measure ad performance.
+
+</p>
+
+<h2>6. Data Storage</h2>
+
+<p>
+
+Your account information, reading progress, bookmarks, and application preferences may be securely stored using cloud-based services.
+
+</p>
+
+<p>
+
+We use industry-standard security practices to help protect your information from unauthorized access, alteration, disclosure, or destruction.
+
+</p>
+
+<h2>7. Data Sharing</h2>
+
+<p>
+
+StoryWave does not sell your personal information.
+
+</p>
+
+<p>
+
+Information may only be shared in the following situations:
+
+</p>
+
+<ul>
+
+<li>When required by applicable law.</li>
+
+<li>To comply with legal obligations.</li>
+
+<li>To protect the rights, property, or safety of StoryWave or its users.</li>
+
+<li>With trusted service providers that help operate the application.</li>
+
+</ul>
+
+<h2>8. Data Retention</h2>
+
+<p>
+
+We retain your information only for as long as necessary to provide the requested services, comply with legal obligations, resolve disputes, and enforce our agreements.
+
+</p>
+
+<h2>9. Account Deletion</h2>
+
+<p>
+
+Users may request deletion of their StoryWave account.
+
+</p>
+
+<p>
+
+When an account is deleted, we permanently remove or anonymize personal information unless we are legally required to retain certain information.
+
+</p>
+
+<h2>10. Children's Privacy</h2>
+
+<p>
+
+StoryWave is not specifically directed toward children under the applicable age defined by local laws.
+
+</p>
+
+<p>
+
+We do not knowingly collect personal information from children without appropriate parental or guardian consent.
+
+</p>
+<h2>11. Your Rights</h2>
+
+<p>
+
+Depending on your location and applicable laws, you may have the following rights regarding your personal information:
+
+</p>
+
+<ul>
+
+<li>Access the personal information we hold about you.</li>
+
+<li>Request correction of inaccurate information.</li>
+
+<li>Request deletion of your personal information.</li>
+
+<li>Withdraw your consent where applicable.</li>
+
+<li>Request a copy of your personal information.</li>
+
+</ul>
+
+<p>
+
+To exercise any of these rights, please contact us using the information provided below.
+
+</p>
+
+<h2>12. Changes to This Privacy Policy</h2>
+
+<p>
+
+We may update this Privacy Policy from time to time to reflect changes in our services, legal requirements, or business practices.
+
+</p>
+
+<p>
+
+Whenever significant changes are made, we will update the <strong>Last Updated</strong> date shown at the top of this page.
+
+</p>
+
+<div class="card">
+
+<strong>We encourage you to review this Privacy Policy periodically to stay informed about how we protect your information.</strong>
+
+</div>
+
+<h2>13. Contact Us</h2>
+
+<p>
+
+If you have any questions, suggestions, or concerns regarding this Privacy Policy or the StoryWave application, please contact us.
+
+</p>
+
+<div class="card">
+
+<h3>Developer</h3>
+
+<p><strong>StoryWave Team</strong></p>
+
+<p>Email:</p>
+
+<a class="email" href="mailto:nanipinnam@gmail.com?subject=StoryWave Privacy Inquiry">
+
+📧 Contact Support
+
+</a>
+
+<p style="margin-top:20px;">
+
+<strong>Support Email:</strong><br>
+
+nanipinnam@gmail.com
+
+</p>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 StoryWave. All Rights Reserved.
+
+</p>
+
+<p>
+
+This Privacy Policy applies to the StoryWave Android application.
+
+</p>
+
+</footer>
+
+</div>
+
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+    
